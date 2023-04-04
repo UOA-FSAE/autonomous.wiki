@@ -1,4 +1,4 @@
-# mos_msgs pkg
+# moa_msgs pkg
 
 list of all custom msg, srv and actions used on the car and what they are used for.
 
