@@ -8,7 +8,7 @@ Package that runs the scrutineering tests
 - If car doesn't respond in predefined time period raise TimeoutError
 
 ### Inputs
-- configuration from [test_params.yml](plan_act/scrutineering/config/test_params.yml)
+- configuration from [test_params.yml](test_params.yml)
 
 ### Outputs
 - None
