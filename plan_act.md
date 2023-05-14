@@ -8,7 +8,7 @@ Package that runs the scrutineering tests
 - If car doesn't respond in predefined time period raise TimeoutError
 
 ### Inputs
-- configuration from [test_params.yml](test_params.yml)
+- configuration from [test_params.yml](https://github.com/UOA-FSAE/autonomous/blob/35-feat-scrutineering-mission/src/plan_act/scrutineering/config/test_params.yaml)
 
 ### Outputs
 - None
