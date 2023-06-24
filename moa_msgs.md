@@ -84,3 +84,21 @@ The `radius` field represents the radius of the base of the detected cone. This 
 Data type: `float32`
 
 The `height` field represents the height of the detected cone. This value defaults to `0.0` if not provided.
+
+# ConeMap.msg
+
+## Description
+
+The `ConeMap` message is a ROS2 custom message type designed to encapsulate a collection of detected cones.
+
+The `ConeMap` message contains a single field, `cones`, which is an array of `Cone` messages. Each `Cone` message in the array represents a single detected cone and provides information about that cone's unique ID, confidence of detection, color, position, rotation, and dimensions.
+
+## Fields
+
+### cones
+
+Data type: `Cone[]`
+
+The `cones` field is an array of `Cone` messages. Each `Cone` message in the array represents a single detected cone. The array can contain any number of `Cone` messages, from zero up to the limit imposed by the system's memory.
+
+The `Cone` message, as described in the `Cone` message documentation, contains fields that provide information about the cone's ID, confidence of detection, color, position, rotation, and dimensions.
