@@ -33,4 +33,3 @@ Stamped CAN message - moa_msgs/msg/CANStamped
 | 2           | AS Ready     |
 | 3           | AS Driving   |
 | 4           | AS Off       |
- |
