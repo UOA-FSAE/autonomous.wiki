@@ -39,8 +39,6 @@ The `CANStamped` message includes the following fields:
     * Byte 5: Steering angle velocity
     * Bytes 6-7: Null (reserved for future use)
 
-Sure, let's detail how each byte is encoded and how it can be decoded:
-
 ### Output CAN Message Format
 
 #### Byte 0: Speed
