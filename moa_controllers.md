@@ -26,10 +26,8 @@ Stamped CAN message - moa_msgs/msg/CANStamped
 ### Outputs
 * AS Status code 
 * Possible AS states:
-| Node Output | Status       |
-|-------------|--------------|
-| 0           | AS Finished  |
-| 1           | AS Emergency |
-| 2           | AS Ready     |
-| 3           | AS Driving   |
-| 4           | AS Off       |
+  * 0 : AS finished
+  * 1 : AS emergency
+  * 2 : AS ready
+  * 3 : AS driving
+  * 4 : AS off
