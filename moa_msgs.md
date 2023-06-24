@@ -38,3 +38,49 @@ For instance, in the `ack_to_can` node, the `CAN` message is used to send Ackerm
 
 ## Note on Usage
 While you can use the CAN message type directly for sending data over the CAN bus, it is generally recommended to use the CANStamped message instead. The CANStamped message provides additional metadata in the form of a standard ROS message header. This metadata can be invaluable for debugging, data analysis, and synchronization of messages. By using the CANStamped message, you can ensure that each CAN message is accompanied by a timestamp and a frame_id, which can greatly assist in managing and understanding the flow of messages in your system.
+
+# ConeDetection Message
+
+## Description
+
+The `ConeDetection` message is a ROS2 custom message type designed to encapsulate data related to the detection of cones in an environment.
+
+The `ConeDetection` message contains fields that provide information about the cone's ID, confidence of detection, color, position, rotation, and dimensions.
+
+## Fields
+
+### id
+
+Data type: `uint32`
+
+The `id` field represents a unique identifier for the detected cone. This is optional and defaults to `0` if not given. The identifier can be used to track the same cone across multiple detections or frames.
+
+### confidence
+
+Data type: `float32`
+
+The `confidence` field represents the confidence level of the detection, expressed as a percentage between `0` and `100`. A higher confidence value indicates a higher level of certainty that the detected object is indeed a cone.
+
+### colour
+
+Data type: `uint8`
+
+The `colour` field represents the color of the detected cone. The color is encoded as an integer where `0` represents Blue, `1` represents Orange, `2` represents Yellow, and `3` represents Other.
+
+### pose
+
+Data type: `geometry_msgs/PoseWithCovariance`
+
+The `pose` field represents the position and orientation of the detected cone in 3D space. The position is given by the (x, y, z) coordinates and the orientation is represented as a quaternion. The `PoseWithCovariance` message also includes a covariance matrix, which provides information about the uncertainty of the position and orientation estimates.
+
+### radius
+
+Data type: `float32`
+
+The `radius` field represents the radius of the base of the detected cone. This value defaults to `0.0` if not provided.
+
+### height
+
+Data type: `float32`
+
+The `height` field represents the height of the detected cone. This value defaults to `0.0` if not provided.
