@@ -26,10 +26,8 @@ Stamped CAN message - moa_msgs/msg/CANStamped
 ### Outputs
 * AS Status code 
 * Possible AS states:
-| Node Output | Status       |
-|-------------|--------------|
-| 0           | AS Finished  |
-| 1           | AS Emergency |
-| 2           | AS Ready     |
-| 3           | AS Driving   |
-| 4           | AS Off       |
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
