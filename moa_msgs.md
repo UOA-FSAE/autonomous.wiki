@@ -2,7 +2,7 @@
 
 list of all custom msg, srv and actions used on the car and what they are used for.
 
-# CAN Message
+# CAN.msg
 
 ## Description
 
@@ -39,7 +39,7 @@ For instance, in the `ack_to_can` node, the `CAN` message is used to send Ackerm
 ## Note on Usage
 While you can use the CAN message type directly for sending data over the CAN bus, it is generally recommended to use the CANStamped message instead. The CANStamped message provides additional metadata in the form of a standard ROS message header. This metadata can be invaluable for debugging, data analysis, and synchronization of messages. By using the CANStamped message, you can ensure that each CAN message is accompanied by a timestamp and a frame_id, which can greatly assist in managing and understanding the flow of messages in your system.
 
-# ConeDetection Message
+# Cone.msg
 
 ## Description
 
