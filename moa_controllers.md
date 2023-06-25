@@ -122,36 +122,72 @@ ros2 run moa_controllers ack_to_can_node
 
 ## as_status node
 ### Description
-* This node takes hardware states and mission states to determine the state of the autonomous system 
-* Follows the logic in Figure 17 from T14 of [FSG Rules](https://www.formulastudent.de/fileadmin/user_upload/all/2023/rules/FS-Rules_2023_v1.1.pdf)
+This node takes various hardware states and mission states to determine the state of the autonomous system. It follows the logic outlined in Figure 17 from section T14 of the [FSG Rulebook](https://www.formulastudent.de/fileadmin/user_upload/all/2023/rules/FS-Rules_2023_v1.1.pdf).
 
 ### Inputs
-* [Stamped ackermann messages](https://github.com/ros-drivers/ackermann_msgs/blob/master/msg/AckermannDriveStamped.msg)
-  * Topic = moa/curr_vel 
-* [Stamped Hardware State message]()
-  * Topic = moa/hardware_state
-* [Stamped Mission State message]()
-  * Topic = mission_status
+#### [Stamped Ackermann Messages](https://github.com/ros-drivers/ackermann_msgs/blob/master/msg/AckermannDriveStamped.msg)
+These messages are received by the `as_status` node on the `moa/curr_vel` topic. The `AckermannDriveStamped` message type contains the following information used by the node:
+* `speed`: The vehicle's desired speed, in meters per second (m/s). Valid values range from 0 to 120 km/h (converted to m/s).
+* `acceleration`: The desired acceleration of the vehicle, in meters per second squared (m/s²). Valid values range from 0 to 256 m/s².
+
+The `as_status` node checks these fields are both 0.0 to determine if the car is stationary. If car is stationary the `car_stopped` variable is 1 and vice versa if not stationary.
+
+
+#### [Stamped Hardware State message]()
+This is a custom message in the `moa_msgs` package. The `as_status` node receives messages of the `HardwareStatesStamped` type via the `moa/hardware_state` topic. The `HardwareStatesStamped` message contains the following fields:
+
+* `ebs_active`: A boolean value signifying whether the EBS is active or not. Valid value is 0 or 1.
+* `ts_active`: A boolean value signifying whether the TS is active or not. Valid value is 0 or 1.
+* `in_gear`: A boolean value signifying whether the car is in gear or not. Valid value is 0 or 1.
+* `master_switch_on`: A boolean value signifying whether the ASMS is active or not. Valid value is 0 or 1.
+* `asb_ready`: A boolean value signifying whether the ASB is active or not. Valid value is 0 or 1.
+* `brakes_engaged`: A boolean value signifying whether the brakes are engaged or not. Valid value is 0 or 1.
+
+Abbreviations:
+* `EBS`: Emergency Brake System
+* `TS`: Tractive System. Every part that is electrically connected to the motor(s) and TS accumulators.
+* `ASMS`: Autonomous System Master Switch
+* `ASB`: Autonomous System Brake
+
+#### [Stamped Mission State message]()
+This is a custom message in the `moa_msgs` package. The `as_status` node receives messages of the `MissionStatesStamped` type via the `mission_status` topic. The `MissionStatesStamped` message contains the following fields:
+
+* `mission_selected`: A boolean value signifying whether a mission has been selected. Valid value is 0 or 1.
+* `mission_finished`: A boolean value signifying whether the the active mission is finished. Valid value is 0 or 1.
 
 ### Outputs
-* AS Status code 
-  * Topic = as_status 
-* Possible AS states:
-  * 0 : AS finished
-  * 1 : AS emergency
-  * 2 : AS ready
-  * 3 : AS driving
-  * 4 : AS off
+#### AS Status code 
+After each update cycle is performed, the `as_status` node publishes the determined `UInt8` AS status code to the `as_status` topic. Below are the possible states that the AS can be in. Please refer to Figure 17 from section T14 of the [FSG Rulebook](https://www.formulastudent.de/fileadmin/user_upload/all/2023/rules/FS-Rules_2023_v1.1.pdf) for the logic diagram.
+
+##### State 0 : AS finished
+For this state to occur the ebs has to be active, the car must be stationary and the mission has to be finished.
+
+##### State 1 : AS emergency
+The electronic brake system is active but either the car is still moving or the mission isn't finished or both.
+
+##### State 2 : AS ready
+This state indicates that the electronic brake system is not active, but all the mentioned conditions are met, including the mission selection, austonomous system master switch activation, autonomous braking system, tractive system activation, and the brakes are engaged.
+
+##### State 3 : AS driving
+This state indicates that the electronic brake system is not active, but all the mentioned conditions are met, including the mission selection, austonomous system master switch activation, autonomous braking system, tractive system activation, the car is in gear, and the brakes are engaged.
+
+##### State 4 : AS off
+EBS is off and either some or none of the following are inactive, mission selection, austonomous system master switch activation, autonomous braking system, tractive system activation. Or the aforementioned are active and the brakes are not engaged.
 
 ### Launching
-* Launch file code
+#### Launch file code
+The node can be launched in a ROS2 launch file by adding the following code to the `LaunchDescription` object:
+
 ```
 launch_ros.actions.Node(
     package='moa_controllers',
     executable='as_status_node',
     name='as_status_node')
 ```
-* Terminal command
+#### Terminal command
+Alternatively, you can launch the node directly from the terminal with the following command:
+
+``` bash
+ros2 run moa_controllers as_status_node can_id=300
 ```
-ros2 run moa_controllers as_status_node
-```
+NB: can_id argument is optional and default value of 300 can be changed
