@@ -44,11 +44,11 @@ To launch foxglove bridge, copy this command into the terminal: `ros2 launch fox
 Once both files have been launched open Foxglove and connect to the appropriate port, then open the 3D panel and in the `Topics` tab check the visibility of `/robot_description`. You should now be able to see the robot. To see what joints are moveable expand the topic and then further expand `Joints` and then expand the joint you wish to manually change.
 
 ### No Meshes Showing Up In Foxglove?
-The urdf of a robot may have meshes which are defined as a path to a file and if you're running ros on a docker container Foxglove will try find that file on your local/host machine which it will not find.
+The urdf of a robot may have meshes which are defined as a path to a file and if you're running ros on a docker container Foxglove will try to find that file on your local/host machine which it will not find.
 Thus if no meshes show up/ you can't see the car you will need to change a setting in Foxglove:
 1) Open Foxglove setting/about which is under `help` tab
 2) Navigate to `ROS_PACKAGE_PATH` which is under the `General` section
-3) Enter the local/host machine path the package that contains the meshes (exclude package name in path)
+3) Enter the local/host machine path to the package that contains the meshes (exclude package name in path)
 
    e.g., if a mesh in a urdf is defined as: `<mesh filename="package://moa_description/meshes/robot.stl"/>` and in your host machine the path to those 
    meshes is: `C:\autonomous\src\moa\moa_description\meshes\robot.stl` then in Foxglove setting enter: `C:\autonomous\src\moa`
