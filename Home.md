@@ -4,4 +4,4 @@ Welcome to the autonomous wiki
 
 ![draw.io graph image](X:\OneDrive - University of Auckland Formula SAE Team\General - Autonomous\System Design\Node Architecture.drawio)
 
-[drawi.io graph link](X:\OneDrive/ -/ University/ of/ Auckland/ Formula/ SAE/ Team\General/ -/ Autonomous\System/ Design\Node/ Architecture.drawio)
+[drawi.io graph link](X:\OneDrive%20-%20University%20of%20Auckland%20Formula%20SAE%20Team\General%20-%20Autonomous\System%20Design\Node%20Architecture.drawio)
