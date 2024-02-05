@@ -19,4 +19,17 @@ Once we have a valid set of trajectories, we can move on to select the best one.
 
 The centre line of the track is predicted using the coordinate information of the left and right boundaries and the best/chosen trajectory is simply the one with the minimum distance from that predicted line.
 
+### Trajectory Following
+
+
+## Running Nodes
+With a single command you run all the three nodes at once simultaneously. Copy and run the below command:
+```
+ros2 run path_planning path_planning
+```
+If you want to run these nodes with the fake cone map data (see Path Planning Visualization package) copy this command:
+```
+ros2 run path_planning path_planning --ros-args -p debug:=True
+```
+By default the trajectories are generated every 3 seconds, if you want to change this number, simple change the `timer` parameter similar to the above command.
 
